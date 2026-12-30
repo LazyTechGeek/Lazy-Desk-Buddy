@@ -1,0 +1,36 @@
+# =====================================================================
+#  LAZY INVADERS - hidden game for the 1.44" screen build (128 x 128)
+# ---------------------------------------------------------------------
+#  Hold Volume Down + Volume Up together for 2 seconds to start it.
+#  Volume Down / Up move, the mic button fires. Hold both again for
+#  2 seconds to leave at any time.
+#
+#  Pulled in by the main config as a package. It expects these ids in
+#  the main config: screen (display), spk (speaker), button_left,
+#  button_middle, button_right (binary sensors), show_status (script).
+#  The game itself is the lazy_invaders external component in this repo
+#  (esphome/components/lazy_invaders).
+# =====================================================================
+
+# Beeps for the game, played on the same speaker as the voice assistant.
+# Speaker volume (the Volume buttons / HA slider) sets how loud they are.
+rtttl:
+  id: game_sound
+  speaker: spk
+  gain: 60%
+
+lazy_invaders:
+  id: invaders
+  display: screen
+  left_button: button_left
+  fire_button: button_middle
+  right_button: button_right
+  sound: game_sound
+  combo_time: 2s            # how long to hold both buttons
+  on_game_start:
+    # stop listening while you play, so it doesn't hear the game beeps
+    - voice_assistant.stop:
+    - micro_wake_word.stop:
+  on_game_end:
+    - script.execute: {id: show_status, text: "Idle"}
+    - micro_wake_word.start:
