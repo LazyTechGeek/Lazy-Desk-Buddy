@@ -45,3 +45,11 @@ A 3D-printed voice assistant for Home Assistant, built around an ESP32-S3 and ES
 - YouTube: [Lazy Tech Geek](https://www.youtube.com/@LazyTechGeek)
 - Website: [lazytechgeek.co.uk](https://lazytechgeek.co.uk)
 - Support the channel: [Buy Me a Coffee](https://buymeacoffee.com/lazytechgeek)
+
+## Licence
+
+© 2026 Lazy Tech Geek. Everything here is shared under [Creative Commons BY-NC-SA 4.0](LICENSE).
+
+- **You can** print, change and share the files for your own use.
+- **You can't** sell the files, or anything made from them.
+- **Please credit** Lazy Tech Geek with a link back here, and share any changed versions under this same licence.
